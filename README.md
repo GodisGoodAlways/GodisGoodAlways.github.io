@@ -1,6 +1,4 @@
 # GodisGoodAlways.github.io
-Knee_Friendly_15min_Workout
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
