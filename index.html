@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Knee-friendly 15</title>
 <meta name="claude:search" content="A 4-day-a-week, 15-minute home workout plan that is low impact, silent and needs no equipment. Each exercise has an animated stick-figure demo, a guided 45 second work and 15 second rest timer, a four-week schedule starting 14 December 2026 with done checkmarks, and settings for light, dark or system theme. Resembles a simple fitness tracker.">
+<meta name="theme-color" content="#0B7A85">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Knee-friendly 15">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap">
 <style>
 :root{--bg:#EDF2F3;--sf:#fff;--ink:#13262C;--mu:#52676D;--ac:#0B7A85;--on:#fff;--ti:#E3F1F3;--ln:#CBD8DB;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -162,6 +170,7 @@ else if(a==='skip')nxt();
 else if(a==='exit')quit()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&run)quit()});
 render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
 </html>
