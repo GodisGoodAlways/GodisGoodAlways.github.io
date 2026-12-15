@@ -34,6 +34,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:
 .go{min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--ac);color:var(--on);font-weight:600;margin-top:12px}
 .ghost{min-height:44px;padding:0 20px;border:1px solid var(--ln);border-radius:22px;background:var(--sf)}
 .ex{display:flex;gap:14px;align-items:center}
+.how{margin-top:12px;padding-top:10px;border-top:1px solid var(--ln);display:grid;gap:6px}
+.how p{margin:0;color:var(--mu)}
+.how b{color:var(--ink)}
 .fg{flex:none;width:104px;height:104px;background:var(--ti);border-radius:14px}
 .fig{width:100%;height:100%;display:block}
 .fig path{fill:none;stroke:var(--ac);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
@@ -46,9 +49,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:
 .wk{margin:18px 0 8px;font-size:.875rem;color:var(--mu);font-weight:600}
 ul{margin:8px 0 0;padding-left:20px}li{margin-bottom:6px}
 a{color:var(--ac);font-weight:600}
-#ov{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px)}
+#ov{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;overflow-y:auto;gap:10px;text-align:center;padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px)}
 #ov[hidden]{display:none}
 .big{width:min(68vw,260px);aspect-ratio:1;background:var(--ti);border-radius:24px}
+.big.small{width:min(36vw,170px)}
+.tips{max-height:38vh;overflow-y:auto;text-align:left;font-size:.75rem;line-height:1.3;color:var(--mu);width:min(88vw,360px);background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 12px}
+.tips p{margin:0 0 6px}.tips p:last-child{margin:0}.tips b{color:var(--ink)}
 .tm{font-size:3.4rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
 .bar{width:min(80vw,320px);height:6px;background:var(--ti);border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ac)}
@@ -80,7 +86,7 @@ sidelift:['Side leg raise','Lift one leg out to the side, then the opposite leg'
 birddog:['Bird-dog','Reach opposite arm and leg, hips level',90,'','74,38 66,52 30,52 66,70 68,90 66,70 68,90 30,86 10,88 30,86 10,88','74,38 66,52 30,52 80,48 94,46 66,70 68,90 30,86 10,88 16,52 2,52'],
 wallsit:['Wall sit','Back on the wall, only as deep as pain-free',92,'M10 6V92','22,16 20,27 20,55 22,40 22,54 22,40 22,54 22,74 24,92 22,74 24,92','22,26 20,36 20,62 28,50 36,58 28,50 36,58 44,64 44,90 44,64 44,90'],
 incline:['Incline push-ups','Hands on counter, elbows at 45 degrees',92,'M80 46H98M94 46V92','72,30 66,38 40,65 76,43 84,46 76,43 84,46 27,79 14,92 27,79 14,92','76,41 70,48 42,69 74,56 84,46 74,56 84,46 28,81 14,92 28,81 14,92'],
-row:['Door or towel rows','Hold a towel on the door knob, lean back, pull elbows behind you',92,'M84 6V92M84 50H76','23,34 26,42 34,62 51,51 76,50 51,51 76,50 40,78 44,92 40,78 44,92','42,34 42,42 40,62 33,54 50,52 33,54 50,52 42,78 44,92 42,78 44,92'],
+row:['Door or towel rows','Lean back and pull your chest toward the door',92,'M84 6V92M84 50H76','23,34 26,42 34,62 51,51 76,50 51,51 76,50 40,78 44,92 40,78 44,92','42,34 42,42 40,62 33,54 50,52 33,54 50,52 42,78 44,92 42,78 44,92'],
 plank:['Forearm plank','Forearms down, body in one line',90,'','70,52 62,58 36,73 62,86 78,86 62,86 78,86 23,81 10,88 23,81 10,88','70,52 62,58 36,70 62,86 78,86 62,86 78,86 23,79 10,88 23,79 10,88'],
 deadbug:['Dead bug','Lower opposite arm and leg, back flat',88,'','22,82 32,84 56,84 32,64 32,44 32,64 32,44 56,62 72,62 56,62 72,62','22,82 32,84 56,84 20,70 6,72 32,64 32,44 56,62 72,62 72,80 88,84'],
 punch:['Seated punches','Punch forward, squeeze at the end',92,'M28 34V64M30 64H70M32 64V92M68 64V92','42,24 40,34 40,62 48,46 54,36 48,46 54,36 62,62 62,88 62,62 62,88','42,24 42,34 40,62 54,38 70,36 48,46 54,36 62,62 62,88 62,62 62,88'],
@@ -96,6 +102,7 @@ stretch:['Quad stretch','Pull one foot to glute, then the opposite leg',92,'M76 
 hamstring:['Hamstring stretch','Heel forward, hinge from the hips, then the opposite leg',92,'','38,20 37,30 36,56 44,42 52,52 44,42 52,52 48,74 62,90 36,74 32,92','70,40 62,46 36,56 62,62 58,80 62,62 58,80 48,74 62,90 36,74 32,92',2]
 };
 for(const k in X){X[k][4]=P(X[k][4]);X[k][5]=P(X[k][5])}
+const HOW={row:[['Setup','Stand facing an open door frame (or a closed door with a knotted towel anchored over the top). Grab the frame edges or towel ends at chest height. Place your feet shoulder-width apart close to the base, and lean back with straight arms and a braced core.'],['Execution','Pull your chest toward your hands by driving your elbows back and squeezing your shoulder blades together. Pause briefly at the top, then lower yourself under control for 2–3 seconds until your arms are fully extended.'],['Progression','Walk your feet closer to the door to increase difficulty, or step back to make it easier.']]};
 const DAYS=[
 {t:'Full body',ex:[['march'],['bridge'],['wallpush'],['sidelift'],['birddog'],['wallsit']]},
 {t:'Upper body and core',ex:[['incline'],['row'],['plank'],['deadbug'],['punch']]},
@@ -130,7 +137,7 @@ const v=$('#v');
 if(view==='today'){const ns=nextS(),d=DAYS[sel],t=ns.iso===tIso;
 v.innerHTML=`<div class="card"><p class="mu sm">${t?'Today':'Next session'}, ${lab(ns)}</p><h2>Day ${sel+1}: ${d.t}</h2><p class="mu sm">2 min warm-up, 11 min circuit, 2 min cool-down</p><button class="go" data-a="start">Start guided session</button></div>
 <div class="seg">${DAYS.map((x,i)=>`<button data-a="day" data-v="${i}" aria-pressed="${i===sel}">Day ${i+1}</button>`).join('')}</div>`+
-d.ex.map(e=>`<div class="card ex"><div class="fg">${fig(e[0])}</div><div><h3>${X[e[0]][0]}</h3><p class="mu sm">${e[1]||X[e[0]][1]}</p><p class="sm">45 sec work, 15 sec rest</p></div></div>`).join('')+
+d.ex.map(e=>{const h=HOW[e[0]];return `<div class="card"><div class="ex"><div class="fg">${fig(e[0])}</div><div><h3>${X[e[0]][0]}</h3><p class="mu sm">${e[1]||X[e[0]][1]}</p><p class="sm">45 sec work, 15 sec rest</p></div></div>${h?`<div class="how">${h.map(s=>`<p class="sm"><b>${s[0]}:</b> ${s[1]}</p>`).join('')}</div>`:''}</div>`}).join('')+
 `${['stretch','hamstring'].map(k=>`<div class="card ex"><div class="fg">${fig(k)}</div><div><h3>${X[k][0]}</h3><p class="mu sm">${X[k][1]}</p><p class="sm">Cool-down, 1 min</p></div></div>`).join('')}<div class="card"><h3>Knee-pain notes</h3><ul class="sm">${NOTES.map(n=>`<li>${n}</li>`).join('')}</ul></div>`;
 }else if(view==='plan'){const ns=nextS();let h='<p class="mu sm">Tap a session to mark it done. Mon, Tue, Thu, Fri.</p>';
 S.forEach((s,i)=>{if(i%4===0)h+=`<p class="wk">Week ${s.w+1}</p>`;const dn=done.includes(s.iso);
@@ -146,7 +153,7 @@ s.push({l:'Rest',k:i<10?n[0]:'stretch',d:15,a:0,n:'Rest',c:i<10?'Next: '+X[n[0]]
 s.push({l:'Cool-down',k:'stretch',d:60,a:1,n:'Cool-down: quad stretch',c:'Pull one foot to glute, then the opposite leg'});s.push({l:'Cool-down',k:'hamstring',d:60,a:1,n:'Cool-down: hamstring stretch',c:'Heel forward, then the opposite leg'});return s};
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function step(){const c=run.s[run.i];
-$('#ov').innerHTML=`<p class="mu">${c.l} (${run.i+1} of ${run.s.length})</p><h2>${c.n}</h2><div class="big">${fig(c.k,!c.a)}</div><div class="tm" id="tm" aria-live="off"></div><p class="mu">${c.c}</p><div class="bar"><i id="bar"></i></div><div class="btns"><button class="ghost" data-a="pause" id="pz">${run.p?'Resume':'Pause'}</button><button class="ghost" data-a="skip">Skip</button><button class="ghost" data-a="exit">Exit</button></div>`;upd()}
+const tp=c.a&&HOW[c.k];$('#ov').innerHTML=`<p class="mu">${c.l} (${run.i+1} of ${run.s.length})</p><h2>${c.n}</h2><div class="big${tp?' small':''}">${fig(c.k,!c.a)}</div><div class="tm" id="tm" aria-live="off"></div>${tp?'':`<p class="mu">${c.c}</p>`}${tp?`<div class="tips">${HOW[c.k].map(s=>`<p><b>${s[0]}:</b> ${s[1]}</p>`).join('')}</div>`:''}<div class="bar"><i id="bar"></i></div><div class="btns"><button class="ghost" data-a="pause" id="pz">${run.p?'Resume':'Pause'}</button><button class="ghost" data-a="skip">Skip</button><button class="ghost" data-a="exit">Exit</button></div>`;upd()}
 function upd(){const c=run.s[run.i];$('#tm').textContent=mmss(run.l);
 const tot=run.s.reduce((a,x)=>a+x.d,0)*1000,pre=run.s.slice(0,run.i).reduce((a,x)=>a+x.d,0)*1000;
 $('#bar').style.width=((pre+c.d*1000-run.l)/tot*100).toFixed(1)+'%'}
